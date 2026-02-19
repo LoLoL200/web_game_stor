@@ -27,18 +27,14 @@ func ItemHandler(write http.ResponseWriter, request *http.Request) {
 	}
 
 	// Cycle for searching by ID
-	for _, products := range product {
-		if products.ID == id {
-			jsonData, err := json.Marshal(products)
-			if err != nil {
-				http.Error(write, "Internal Error", http.StatusInternalServerError)
-				return
-			}
+	for _, p := range product {
+		if p.ID == id {
 			write.Header().Set("Content-Type", "application/json")
 			write.WriteHeader(http.StatusOK)
-			write.Write(jsonData)
+			json.NewEncoder(write).Encode(p)
 			return
 		}
 	}
-	http.Error(write, "Not found", http.StatusNotFound)
+	// Якщо цикл закінчився і нічого не знайдено
+	http.Error(write, "Product not found", http.StatusNotFound)
 }

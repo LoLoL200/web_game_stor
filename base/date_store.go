@@ -15,7 +15,7 @@ var Products = []Product{
 		Name:        "FIFA 2026",
 		Price:       2499.99,
 		Description: "Football game",
-		Sale:        false,
+		Sale:        true,
 		Quantity:    15,
 	},
 }
